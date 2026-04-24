@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Nunito:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --terracotta: #C4622D;
+  --rose:       #E8B4A0;
+  --linen:      #FAF5EF;
+  --walnut:     #2C1810;
+  --sage:       #8FAF8F;
+  --blush:      #F2DDD5;
+  --clay:       #A0522D;
+  --warm-white: #FFFCF8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+body {
+  background-color: var(--linen);
+  color: var(--walnut);
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 400;
+}
+
+.font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+/* ── Animations ────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes gentlePulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes drawLine {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+.animate-fade-up   { opacity: 0; animation: fadeUp 0.75s ease forwards; }
+.animate-fade-in   { opacity: 0; animation: fadeIn 0.6s ease forwards; }
+.animate-float     { animation: floatSlow 5s ease-in-out infinite; }
+.animate-pulse-soft { animation: gentlePulse 3s ease-in-out infinite; }
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+.delay-5 { animation-delay: 0.5s; }
+.delay-6 { animation-delay: 0.6s; }
+
+/* ── Organic texture overlay ───────────────── */
+.texture::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Organic blob shapes ───────────────────── */
+.blob {
+  border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+}
+.blob-2 {
+  border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
+}
+
+/* ── Wavy section divider ──────────────────── */
+.wave-divider {
+  position: relative;
+  overflow: hidden;
+}
+.wave-divider::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: var(--linen);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+/* ── Hover card lift ───────────────────────── */
+.card-warm {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-warm:hover {
+  transform: translateY(-5px) rotate(0.3deg);
+  box-shadow: 0 16px 48px rgba(44, 24, 16, 0.12);
+}
+
+/* ── CTA button ────────────────────────────── */
+.btn-heart {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.btn-heart::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.15);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+}
+.btn-heart:hover::before { transform: translateX(0); }
+.btn-heart:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(196, 98, 45, 0.35);
+}
+.btn-heart:active { transform: translateY(0); }
+
+/* ── Handwritten underline accent ─────────── */
+.heart-underline {
+  position: relative;
+  display: inline;
+}
+.heart-underline::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -3px;
+  height: 3px; width: 100%;
+  background: var(--terracotta);
+  border-radius: 999px;
+  opacity: 0.6;
+}
+
+/* ── Quote decorative mark ─────────────────── */
+.big-quote::before {
+  content: '\201C';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 6rem;
+  line-height: 0;
+  color: var(--rose);
+  opacity: 0.5;
+  position: absolute;
+  top: 1.5rem;
+  left: -0.5rem;
+}
+
+/* ── Petal / leaf SVG decorations ──────────── */
+.leaf-border {
+  border-image: none;
+  position: relative;
+}
